@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Plexus Electro CRM</title>
+    <style>
+        :root { font-family: Arial, sans-serif; color: #172554; background: #f8fafc; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px max(24px, calc((100% - 1100px) / 2)); border-bottom: 1px solid #e2e8f0; background: #fff; }
+        .brand { margin: 0; color: #1d4ed8; font-weight: 700; }
+        .account { display: flex; align-items: center; gap: 16px; color: #475569; font-size: 14px; }
+        button { padding: 9px 13px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #172554; font: inherit; cursor: pointer; }
+        button:hover { background: #f1f5f9; }
+        main { width: min(100% - 48px, 1100px); margin: 40px auto; }
+        h1 { margin: 0; font-size: 30px; }
+        .intro { margin: 8px 0 28px; color: #64748b; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+        .card, .activity { padding: 22px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+        .card h2, .activity h2 { margin: 0; font-size: 16px; }
+        .placeholder { margin: 18px 0 6px; color: #94a3b8; font-size: 28px; font-weight: 700; }
+        .note { margin: 0; color: #64748b; font-size: 13px; }
+        .activity { margin-top: 20px; }
+        @media (max-width: 520px) { header { align-items: flex-start; flex-direction: column; } main { margin-top: 28px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <p class="brand">Plexus Electro CRM</p>
+        <div class="account">
+            <span>Signed in as {{ request.user.get_username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+        </div>
+    </header>
+    <main>
+        <h1>Dashboard</h1>
+        <p class="intro">Welcome back. Your CRM overview will appear here.</p>
+        <section class="cards" aria-label="CRM overview">
+            <article class="card">
+                <h2>Customers</h2>
+                <p class="placeholder">--</p>
+                <p class="note">Customer metrics coming soon</p>
+            </article>
+            <article class="card">
+                <h2>Open leads</h2>
+                <p class="placeholder">--</p>
+                <p class="note">Lead metrics coming soon</p>
+            </article>
+            <article class="card">
+                <h2>Follow-ups</h2>
+                <p class="placeholder">--</p>
+                <p class="note">Follow-up metrics coming soon</p>
+            </article>
+        </section>
+        <section class="activity">
+            <h2>Recent activity</h2>
+            <p class="note">Recent CRM activity will appear here.</p>
+        </section>
+    </main>
+</body>
+</html>
