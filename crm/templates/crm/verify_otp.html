@@ -1,0 +1,38 @@
+{% extends "crm/auth_base.html" %}
+
+{% block title %}Reset password | Plexus Electro CRM{% endblock %}
+
+{% block content %}
+    <header class="auth-heading">
+        <span class="auth-kicker">One last step</span>
+        <h1>Reset your password</h1>
+        <p>Use the 6-digit code sent to your registered email, then choose a new password.</p>
+    </header>
+
+    {% for message in messages %}
+        <div class="auth-alert {% if message.tags == 'success' %}success{% elif message.tags == 'info' %}info{% endif %}" role="status">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="auth-alert" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+            <div class="auth-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<div class="auth-field-error" role="alert">{{ field.errors }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        <button class="auth-submit" type="submit">
+            Update password
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </form>
+
+    <div class="auth-divider"></div>
+    <div class="auth-links centered">
+        <a href="{% url 'forgot_password' %}">Request a new code</a>
+    </div>
+{% endblock %}

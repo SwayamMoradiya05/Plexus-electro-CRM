@@ -18,10 +18,21 @@ from django.contrib import admin
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from crm import views
+from crm.forms import EmailOrUsernameAuthenticationForm
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('login/', auth_views.LoginView.as_view(template_name='crm/login.html'), name='login'),
+    path(
+        'login/',
+        auth_views.LoginView.as_view(
+            template_name='crm/login.html',
+            authentication_form=EmailOrUsernameAuthenticationForm,
+        ),
+        name='login',
+    ),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('register/', views.register, name='register'),
+    path('forgot-password/', views.forgot_password, name='forgot_password'),
+    path('verify-otp/', views.verify_otp, name='verify_otp'),
     path('', views.dashboard, name='dashboard'),
 ]
